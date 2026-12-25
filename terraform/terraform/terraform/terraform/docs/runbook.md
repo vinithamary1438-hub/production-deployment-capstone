@@ -28,7 +28,7 @@ Alerts arrive by email from the `myapp-alerts` SNS topic. Each section below mat
 2. Check the app tier: are servers retrying in a loop or leaking connections? Look at app logs in CloudWatch Logs (`/myapp/app`).
 3. Restart the app servers one at a time so connections reset without full downtime.
 4. If connections come from a traffic spike, scale out the app tier or raise the DB instance class (for example `db.t3.micro` → `db.t3.small`) via `terraform apply`.
-5. If the app cannot connect at all, check that `app-sg` is still allowed in `db-sg` on port 3306 and that the secret `myapp/db` is readable by the app role.
+5. If the app cannot connect at all, check that `app-sg` is still allowed in `db-sg` on port 3306 and that the RDS master user secret (in Secrets Manager) is readable by the app role.
 6. Confirm the alarm returns to OK.
 
 ## Restoring from backup (if data is lost or corrupted)
